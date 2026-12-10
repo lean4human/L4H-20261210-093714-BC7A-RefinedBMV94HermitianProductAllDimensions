@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$, let $A,B\\in M_d(\\mathbb C)$ with $A$ positive semidefinite and $B$ Hermitian.",
+      "id": "domain",
+      "lean_fragment": "∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ),\n    A.PosSemidef → B.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal W_{9,4}$ be the set of $\\binom{13}{4}=715$ ordered words with nine occurrences of the first letter and four of the second.",
+      "id": "words",
+      "lean_fragment": "def hageleProductWords94 : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hageleProductWords94 0 b).map (false :: ·)\n  | a + 1, 0 => (hageleProductWords94 a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (hageleProductWords94 a (b + 1)).map (true :: ·) ++\n      (hageleProductWords94 (a + 1) b).map (false :: ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $w(A,B)$ for the matrix product obtained by replacing the letters by $A$ and $B$ and multiplying in order.",
+      "id": "evaluation",
+      "lean_fragment": "noncomputable def hageleProductEval94 {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hageleProductEval94 A B w\n  | false :: w => B * hageleProductEval94 A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the inequality\n$$\n\\frac{1}{715}\\sum_{w\\in\\mathcal W_{9,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\;\\ge\\;\n\\operatorname{Tr}\\bigl((A^{9/4}B)^4\\bigr)\n$$\nhold for every such pair?",
+      "id": "inequality",
+      "lean_fragment": "715 * (Matrix.trace (((A ^ (9 / 4 : ℝ)) * B) ^ (4 : ℕ))).re ≤\n        ((hageleProductWords94 9 4).map fun w =>\n          (Matrix.trace (hageleProductEval94 A B w)).re).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The spectral power $A^{9/4}$ is defined by applying $t\\mapsto t^{9/4}$ to the eigenvalues, with $0^{9/4}=0$.",
+      "id": "spectral_power",
+      "lean_fragment": "A ^ (9 / 4 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace is the ordinary matrix trace. Reversing each word conjugates its trace, so the sum is real. On the right, conjugation reverses the two factors and cyclicity of trace restores the original trace. The Lean target takes real parts and multiplies both sides by $715$.",
+      "id": "trace_reality",
+      "lean_fragment": "715 * (Matrix.trace (((A ^ (9 / 4 : ℝ)) * B) ^ (4 : ℕ))).re ≤\n        ((hageleProductWords94 9 4).map fun w =>\n          (Matrix.trace (hageleProductEval94 A B w)).re).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two matrices have the same finite complex size. The first is positive semidefinite and may be singular. The second is Hermitian. The Lean target also includes $d=0$, where both traces vanish.",
+      "id": "zero_dimension",
+      "lean_fragment": "∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ),\n    A.PosSemidef → B.IsHermitian →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9f82640b656740dd04ecbd6116400c3e75465ad9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition represents the TrureTuring archive’s Hermitian second-factor extension in every finite complex dimension. It uses a word list with exactly 715 distinct orderings, spectral power 9/4, the fourth power of the product and real parts of the ordinary traces. Multiplication by 715 clears the average.",
+      "credit": "Daniel Hägele states the two-positive-semidefinite-factor comparison in arXiv:2611.00129v1, p. 2, and gives the Hermitian path expansion on p. 4. The exact Hermitian extension is stated in the TrureTuring archive at 1161e97e2525bf5f234321685d4420c8c52f30a4. TrureTuring contributors have the matching product_bound94 declaration at that revision. Historical priority of the extension is unverified.",
+      "motivation": "Hägele’s refined Bessis–Moussa–Villani lower bound compares an average of ordered matrix-word traces with a trace built from spectral powers. At bidegree (9,4), the product comparison also gives the exponential lower bound on positive exponentials by Lemma 2.",
+      "statement": "For every positive integer $d$, let $A,B\\in M_d(\\mathbb C)$ with $A$ positive semidefinite and $B$ Hermitian. Let $\\mathcal W_{9,4}$ be the set of $\\binom{13}{4}=715$ ordered words with nine occurrences of the first letter and four of the second. Write $w(A,B)$ for the matrix product obtained by replacing the letters by $A$ and $B$ and multiplying in order. Does the inequality\n$$\n\\frac{1}{715}\\sum_{w\\in\\mathcal W_{9,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\;\\ge\\;\n\\operatorname{Tr}\\bigl((A^{9/4}B)^4\\bigr)\n$$\nhold for every such pair?\n\nThe spectral power $A^{9/4}$ is defined by applying $t\\mapsto t^{9/4}$ to the eigenvalues, with $0^{9/4}=0$. The trace is the ordinary matrix trace. Reversing each word conjugates its trace, so the sum is real. On the right, conjugation reverses the two factors and cyclicity of trace restores the original trace. The Lean target takes real parts and multiplies both sides by $715$.",
+      "title": "Refined Bessis–Moussa–Villani product trace lower bound at (9,4) with a Hermitian second factor"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化 TrureTuring 档案中第二因子为任意 Hermitian 矩阵的推广。对任意有限复维数，枚举九个第一字母、四个第二字母的 715 个有序词，比较其迹实部之和与谱幂为 9/4 的第一因子乘第二因子后取四次幂的迹实部乘 715。",
+      "credit": "Daniel Hägele 在 arXiv:2611.00129v1 第 2 页提出两个半正定因子的比较，第 4 页式 (4) 给出 Hermitian 第二因子的路径展开。精确推广见 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 Problem 档案，同提交 product_bound94 登记完整证明。该推广的历史优先权待考。",
+      "motivation": "Hägele 的精细 Bessis–Moussa–Villani 下界比较全部有序矩阵词的平均迹和谱幂构成的乘积迹。对 (9,4) 的乘积下界应用论文引理 2，可得正定矩阵指数的对应指数迹下界。",
+      "statement": "对任意正整数 $d$，设 $A,B\\in M_d(\\mathbb C)$，其中 $A$ 为半正定矩阵，$B$ 为 Hermitian 矩阵。令 $\\mathcal W_{9,4}$ 为恰有九个第一种字母、四个第二种字母的全部 $\\binom{13}{4}=715$ 个有序词。将两种字母分别替换为 $A$ 和 $B$，按词序相乘，所得矩阵记为 $w(A,B)$。下述不等式是否对每一对满足条件的矩阵成立？\n$$\n\\frac{1}{715}\\sum_{w\\in\\mathcal W_{9,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\;\\ge\\;\n\\operatorname{Tr}\\bigl((A^{9/4}B)^4\\bigr)\n$$\n\n谱幂 $A^{9/4}$ 由函数 $t\\mapsto t^{9/4}$ 作用于 $A$ 的特征值而得，约定 $0^{9/4}=0$。$\\operatorname{Tr}$ 表示通常的矩阵迹。反转词序将每一项的迹变为其复共轭，因此迹的和为实数。右侧取复共轭会交换乘积中的两因子，利用迹的循环不变性即得原迹。Lean 目标取两侧实部并同乘 $715$。",
+      "title": "精细 Bessis–Moussa–Villani 猜想的 (9,4) 乘积迹下界（第二因子为 Hermitian 矩阵）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-093714-BC7A-RefinedBMV94HermitianProductAllDimensions",
+  "review_scope": {
+    "boundary_cases": "At d = 0 every trace vanishes because the diagonal index set is empty. Singular A is allowed by the real positive spectral exponent 9/4 and the zero eigenvalue convention.",
+    "correspondence": {
+      "conclusion": "The mean trace is at least the balanced product trace. The positive factor 715 clears the average, giving exactly the target’s less-than-or-equal direction from the balanced trace to the word trace sum.",
+      "correspondence": "Reversing each word conjugates its trace and permutes the complete word list. The adjoint of the balanced product reverses factors and trace cyclicity restores the trace. Both quantities are real, justifying the real parts.",
+      "definitions": "The list recursion enumerates the words by their disjoint first-letter prefixes, the evaluator preserves the multiplication order, and Mathlib supplies the spectral real power and ordinary matrix trace.",
+      "hypotheses": "All complex square matrix pairs of the same finite size with A positive semidefinite and B Hermitian are included, including singular A and indefinite B.",
+      "reviewer": "site-review-wdxeMXIQue_Kg2YV5rz7zHKb7DTY19-A6ZEiHDDBmfA",
+      "scope": "The scope is the archived Hermitian product comparison at (9,4). The paper originally formulates E with two positive semidefinite factors and gives the Hermitian expansion identity. Lemma 2 relates the comparison on positive exponentials to L; the paper’s dated open remark concerns general L.",
+      "source_statement": "Frozen README reproduces the exact archived problem in the context of Hägele p. 2 (E_{n,m}) and p. 4 equation (4). The archive expands the second factor from PSD to Hermitian and fixes bidegree (9,4)."
+    },
+    "dependencies": "Target imports Mathlib for matrix arithmetic, positive semidefinite and Hermitian predicates, spectral powers, trace and real parts. The separate proposed solution cites RefinedBMV.product_bound94 at the fixed TrureTuring SHA. Admissibility and proof validation remain server and CI obligations.",
+    "domains": "The quantifier d : ℕ and Matrix (Fin d) (Fin d) ℂ model every finite complex square size. PosSemidef and IsHermitian implement the precise archive hypotheses.",
+    "nonvacuity": "For any positive size the pair of identity matrices satisfies the assumptions and gives equality. The word collection has choose(13,4) = 715 distinct words.",
+    "preparer": "site-publication-9f82640b656740dd04ecbd6116400c3e75465ad9",
+    "reviewer": "site-review-wdxeMXIQue_Kg2YV5rz7zHKb7DTY19-A6ZEiHDDBmfA",
+    "source_sha256": "156324cd1e39fb49c584dd4fb142c6452c0f831e7051f43aff16a5dd56eecbfc",
+    "target_digest": "522f565563ff31427ad24eaa5bc251a913a8ad5f20a491a59fe11c0cdf9a1140"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, PDF p. 2, §1, (Eₙ,ₘ) and Theorem 2, and PDF p. 4, §3, equation (4). TrureTuring problem archive, Problem, for the exact extension with Hermitian B.",
+    "path": "README.md",
+    "prior_credit": "Hägele states the general product comparison for two positive semidefinite factors and proves its (9,4) case in sizes at most two under those hypotheses. The TrureTuring problem archive allows a Hermitian second factor at (9,4). TrureTuring contributors proved that version in RefinedBMV.product_bound94, including singular A and all finite dimensions. The paper’s dated open remark concerns the general exponential lower bound.",
+    "revision": "9f82640b656740dd04ecbd6116400c3e75465ad9",
+    "sha256": "156324cd1e39fb49c584dd4fb142c6452c0f831e7051f43aff16a5dd56eecbfc"
+  },
+  "source_digest": "156324cd1e39fb49c584dd4fb142c6452c0f831e7051f43aff16a5dd56eecbfc",
+  "sources": {
+    "README.md": {
+      "sha256": "156324cd1e39fb49c584dd4fb142c6452c0f831e7051f43aff16a5dd56eecbfc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\n/- The word functions are adapted from TrureTuring, Apache-2.0.\n   D5/S3/Quantum/Analysis/RefinedBMVWords.lean at 1161e97e2525bf5f234321685d4420c8c52f30a4. -/\n\n/-- List words with the given counts of the first and second letters. -/\ndef hageleProductWords94 : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hageleProductWords94 0 b).map (false :: ·)\n  | a + 1, 0 => (hageleProductWords94 a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (hageleProductWords94 a (b + 1)).map (true :: ·) ++\n      (hageleProductWords94 (a + 1) b).map (false :: ·)\n\n/-- Multiply in the listed order, with true denoting the first factor. -/\nnoncomputable def hageleProductEval94 {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hageleProductEval94 A B w\n  | false :: w => B * hageleProductEval94 A B w\n\n/-- The product trace inequality with the average multiplied by 715. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ),\n    A.PosSemidef → B.IsHermitian →\n      715 * (Matrix.trace (((A ^ (9 / 4 : ℝ)) * B) ^ (4 : ℕ))).re ≤\n        ((hageleProductWords94 9 4).map fun w =>\n          (Matrix.trace (hageleProductEval94 A B w)).re).sum\n",
+    "state": "preparing",
+    "target_digest": "522f565563ff31427ad24eaa5bc251a913a8ad5f20a491a59fe11c0cdf9a1140"
+  },
+  "target_id": "proposition"
+}

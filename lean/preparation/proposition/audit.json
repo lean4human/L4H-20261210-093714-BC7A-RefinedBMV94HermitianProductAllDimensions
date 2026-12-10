@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For d = 0 the trace is the empty sum zero. The universal Lean proposition therefore adds only a trivial equality.",
+      "clause": "domain",
+      "conclusion": "Every pair satisfying those hypotheses must satisfy the single lower trace comparison in the frozen target.",
+      "definitions": "Matrix (Fin d) (Fin d) ℂ represents the full square complex matrix space with both row and column dimension d.",
+      "dependencies": "Mathlib supplies the complex matrix space, positive semidefiniteness, Hermitian condition and finite natural index type.",
+      "hypotheses": "A.PosSemidef and B.IsHermitian enforce precisely the archived first and second factor assumptions, allowing singular A and indefinite B.",
+      "nonvacuity": "For d = 1 and A = B = 1 the hypotheses are satisfied and both quantities equal one before clearing the average.",
+      "quantifiers": "The proposition universally quantifies the natural dimension and both matrices of that size. The positive-size source is extended by a trivial zero-size case.",
+      "scope_and_credit": "Hägele p. 2 states the PSD-pair product comparison and p. 4 allows Hermitian B in the path expansion. The exact enlarged domain is stated in the fixed TrureTuring archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is the unique word with both counts zero. A zero count for one letter forces repetition of the other letter.",
+      "clause": "words",
+      "conclusion": "At counts 9 and 4 the list enumerates all thirteen-letter words with exactly four B positions. Their number is choose(13,4) = 715.",
+      "definitions": "The recursion partitions words by first letter, using true for A and false for B. Its two positive-count branches have disjoint first letters, yielding each word exactly once.",
+      "dependencies": "Lean List.map and append implement the disjoint prefix construction over Bool and natural counts. No mathematical positivity result is needed for this definition.",
+      "hypotheses": "Word enumeration requires only the counts, and it is independent of positivity or the Hermitian hypothesis on the substituted matrices.",
+      "nonvacuity": "The list is nonempty, for example nine true entries followed by four false entries gives one member.",
+      "quantifiers": "The universal matrix quantifiers use the same fixed word collection for each dimension and each admissible pair.",
+      "scope_and_credit": "This is the ordered-word average from Hägele p. 2 and the exact counts from the archived Problem. Neither cyclic equivalence nor commutativity reduces the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity value for an empty word gives the standard neutral factor. In size zero all matrix traces are zero.",
+      "clause": "evaluation",
+      "conclusion": "Every trace in the target sum is taken after the complete ordered matrix product has been evaluated.",
+      "definitions": "The empty word evaluates to the matrix identity. Prefix true left-multiplies by A and prefix false left-multiplies by B, preserving letter order.",
+      "dependencies": "Mathlib matrix identity and multiplication give the standard associative product, while the recursive list function enforces the original order.",
+      "hypotheses": "The evaluation is defined even for arbitrary matrices of the same size. The target separately imposes PSD A and Hermitian B.",
+      "nonvacuity": "A word containing A followed by B evaluates as A * B, which retains the order even for noncommuting pairs.",
+      "quantifiers": "For every admissible matrix pair and every enumerated word the same recursive evaluation computes the corresponding ordered product.",
+      "scope_and_credit": "The definition realizes the paper p. 2 S_{n+m,m} word sum and the fixed archive phrase about the 715 words with nine copies of A and four of B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor 715 is positive even at d = 0, and both traces vanish in that dimension. Singular A is included because the exponent is positive.",
+      "clause": "inequality",
+      "conclusion": "Multiplying the source comparison by positive 715 yields the Lean direction of balanced trace times 715 less than or equal to the word trace sum.",
+      "definitions": "The right side of the displayed source formula corresponds to the fourth power of the product of the spectral 9/4 power of A and B. The Lean sum contains real traces over all words.",
+      "dependencies": "Mathlib matrix real powers, natural powers, trace and complex real part supply exactly the operations in this expression.",
+      "hypotheses": "A is positive semidefinite so the spectral fractional power is defined on nonnegative eigenvalues. B is Hermitian so the traces compared are real.",
+      "nonvacuity": "The identity pair in a positive dimension gives equality, hence the statement compares actual nonempty word averages.",
+      "quantifiers": "The question asks the inequality for every dimension and pair covered by the universal quantifiers, with counts fixed to nine and four.",
+      "scope_and_credit": "Hägele p. 2 gives the E comparison with two PSD factors, while the archived Problem fixes the Hermitian extension. The fixed theorem product_bound94 matches this same cleared inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive scalar exponent maps zero to zero and is defined for every nonnegative eigenvalue. This covers singular A.",
+      "clause": "spectral_power",
+      "conclusion": "The power is applied to A before multiplication by B. The product is then raised to the natural fourth power.",
+      "definitions": "The real exponent 9 / 4 specifies the continuous functional calculus power for a positive semidefinite matrix, with the scalar function on the nonnegative spectrum.",
+      "dependencies": "Mathlib provides matrix real power by functional calculus under MatrixOrder, as used by the same upstream theorem.",
+      "hypotheses": "A.PosSemidef ensures the spectrum is nonnegative and permits zero eigenvalues. No invertibility assumption is needed.",
+      "nonvacuity": "For scalar A with entry 1 the spectral power is 1, so the construction has admissible witnesses in positive dimension.",
+      "quantifiers": "The spectral power is taken for each universally quantified positive semidefinite matrix A, independently of the Hermitian second factor.",
+      "scope_and_credit": "The paper p. 2 specifies spectral powers and the archived Problem expressly includes singular A, which agrees with the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reversal argument applies also to words fixed under reversal and to zero-sized matrices. Cyclicity holds without any invertibility assumption.",
+      "clause": "trace_reality",
+      "conclusion": "Taking real parts gives the same two real numbers as the ordinary complex traces in the source and permits the ordered inequality in ℝ. The positive factor 715 clears the mean.",
+      "definitions": "Adjoints reverse products and conjugate the trace. Each letter is Hermitian and the spectral power of A is Hermitian, so the word sum equals its conjugate and the balanced trace equals its conjugate by cyclicity.",
+      "dependencies": "Matrix.trace, adjoint identities, cyclicity, and additivity of Complex.re justify the correspondence between the real sum and the source trace.",
+      "hypotheses": "A.PosSemidef implies A is Hermitian and its spectral power is Hermitian. The explicit B.IsHermitian hypothesis supplies the other adjoint identity.",
+      "nonvacuity": "For A = B = 1 the trace sum consists of 715 identical real traces and the balanced trace is real, giving a direct admissible case.",
+      "quantifiers": "For all admissible pairs the reversal permutation runs over the whole word set and the cyclic trace identity applies to the balanced product.",
+      "scope_and_credit": "Both the archived comparison and the paper use ordinary traces. Real parts formalize their reality under the stated hypotheses without strengthening the bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero dimension is a trivial extension of the positive-dimensional prose. Singular matrices in positive dimension are explicitly admitted.",
+      "clause": "zero_dimension",
+      "conclusion": "The target compares the trace sum and 715 times the balanced trace even in dimension zero, where the comparison reduces to zero less than or equal to zero.",
+      "definitions": "Fin 0 is empty, so the ordinary trace of every matrix on it is the empty diagonal sum, independent of the word or spectral-power expression.",
+      "dependencies": "Mathlib finite matrix indexing and trace as the sum of diagonal entries explain the zero-dimensional equality.",
+      "hypotheses": "The first factor is positive semidefinite with no nonsingularity restriction, and the second factor is Hermitian without positivity restriction.",
+      "nonvacuity": "Positive dimensions admit nonzero matrices such as A = B = 1, and zero dimension admits the empty matrices.",
+      "quantifiers": "The Lean quantifier ranges over natural sizes including zero and both matrices have precisely the same square index type.",
+      "scope_and_credit": "The archived Problem says any finite complex dimension including singular A. The frozen assumptions openly record the zero-dimensional formal boundary.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da37c70eab9106a2120355791ed84b529ad97d615436d5829509e295d69df6f1",
+  "repository": "lean4human/L4H-20261210-093714-BC7A-RefinedBMV94HermitianProductAllDimensions",
+  "reviewer_operation": "site-review-wdxeMXIQue_Kg2YV5rz7zHKb7DTY19-A6ZEiHDDBmfA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and fixed archive specify the full universal domain, PSD and Hermitian hypotheses, ordered word collection and evaluation, spectral exponent and fourth power, the normalization and the lower inequality direction. Every obligation is represented in the frozen Lean text and anchored in the manuscript. Trace reality follows from adjoints, reversal and cyclicity, and the additional zero-dimensional case is an equality. The cited paper states the original PSD comparison and the Hermitian path expansion, while the archive provides the exact extension and the fixed product_bound94 declaration supplies the corresponding claimed proof.",
+  "source_digest": "156324cd1e39fb49c584dd4fb142c6452c0f831e7051f43aff16a5dd56eecbfc",
+  "target_id": "proposition"
+}
