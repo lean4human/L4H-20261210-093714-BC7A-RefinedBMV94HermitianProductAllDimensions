@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-093714-BC7A-RefinedBMV94HermitianProductAllDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$, let $A,B\\in M_d(\\mathbb C)$ with $A$ positive semidefinite and $B$ Hermitian. Let $\\mathcal W_{9,4}$ be the set of $\\binom{13}{4}=715$ ordered words with nine occurrences of the first letter and four of the second. Write $w(A,B)$ for the matrix product obtained by replacing the letters by $A$ and $B$ and multiplying in order. Does the inequality\n$$\n\\frac{1}{715}\\sum_{w\\in\\mathcal W_{9,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\;\\ge\\;\n\\operatorname{Tr}\\bigl((A^{9/4}B)^4\\bigr)\n$$\nhold for every such pair?\n\nThe spectral power $A^{9/4}$ is defined by applying $t\\mapsto t^{9/4}$ to the eigenvalues, with $0^{9/4}=0$. The trace is the ordinary matrix trace. Reversing each word conjugates its trace, so the sum is real. On the right, conjugation reverses the two factors and cyclicity of trace restores the original trace. The Lean target takes real parts and multiplies both sides by $715$.",
+          "title": "Refined Bessis–Moussa–Villani product trace lower bound at (9,4) with a Hermitian second factor",
+          "value": "Compares the word average with the balanced fourth trace in every finite size, including a singular first factor and an indefinite Hermitian second factor. The comparison for positive exponentials yields the (9,4) exponential lower bound via Lemma 2."
+        },
+        "zh": {
+          "statement": "对任意正整数 $d$，设 $A,B\\in M_d(\\mathbb C)$，其中 $A$ 为半正定矩阵，$B$ 为 Hermitian 矩阵。令 $\\mathcal W_{9,4}$ 为恰有九个第一种字母、四个第二种字母的全部 $\\binom{13}{4}=715$ 个有序词。将两种字母分别替换为 $A$ 和 $B$，按词序相乘，所得矩阵记为 $w(A,B)$。下述不等式是否对每一对满足条件的矩阵成立？\n$$\n\\frac{1}{715}\\sum_{w\\in\\mathcal W_{9,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\;\\ge\\;\n\\operatorname{Tr}\\bigl((A^{9/4}B)^4\\bigr)\n$$\n\n谱幂 $A^{9/4}$ 由函数 $t\\mapsto t^{9/4}$ 作用于 $A$ 的特征值而得，约定 $0^{9/4}=0$。$\\operatorname{Tr}$ 表示通常的矩阵迹。反转词序将每一项的迹变为其复共轭，因此迹的和为实数。右侧取复共轭会交换乘积中的两因子，利用迹的循环不变性即得原迹。Lean 目标取两侧实部并同乘 $715$。",
+          "title": "精细 Bessis–Moussa–Villani 猜想的 (9,4) 乘积迹下界（第二因子为 Hermitian 矩阵）",
+          "value": "在任意有限维数比较有序词的平均迹与均匀交替乘积的四次幂迹，允许第一因子奇异及第二因子不定。应用于正定的矩阵指数时，引理 2 给出 $(9,4)$ 的指数迹下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, PDF p. 2, §1, (Eₙ,ₘ) and Theorem 2, and PDF p. 4, §3, equation (4). TrureTuring problem archive, Problem, for the exact extension with Hermitian B.",
+        "path": "README.md",
+        "prior_credit": "Hägele states the general product comparison for two positive semidefinite factors and proves its (9,4) case in sizes at most two under those hypotheses. The TrureTuring problem archive allows a Hermitian second factor at (9,4). TrureTuring contributors proved that version in RefinedBMV.product_bound94, including singular A and all finite dimensions. The paper’s dated open remark concerns the general exponential lower bound.",
+        "revision": "9f82640b656740dd04ecbd6116400c3e75465ad9",
+        "sha256": "156324cd1e39fb49c584dd4fb142c6452c0f831e7051f43aff16a5dd56eecbfc"
+      },
+      "state": "preparing",
+      "target_digest": "522f565563ff31427ad24eaa5bc251a913a8ad5f20a491a59fe11c0cdf9a1140"
+    }
+  }
 }
