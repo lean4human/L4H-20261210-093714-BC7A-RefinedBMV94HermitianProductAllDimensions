@@ -24,6 +24,30 @@
           "value": "在任意有限维数比较有序词的平均迹与均匀交替乘积的四次幂迹，允许第一因子奇异及第二因子不定。应用于正定的矩阵指数时，引理 2 给出 $(9,4)$ 的指数迹下界。"
         }
       },
+      "review": {
+        "boundary_cases": "At d = 0 every trace vanishes because the diagonal index set is empty. Singular A is allowed by the real positive spectral exponent 9/4 and the zero eigenvalue convention.",
+        "correspondence": {
+          "conclusion": "The mean trace is at least the balanced product trace. The positive factor 715 clears the average, giving exactly the target’s less-than-or-equal direction from the balanced trace to the word trace sum.",
+          "correspondence": "Reversing each word conjugates its trace and permutes the complete word list. The adjoint of the balanced product reverses factors and trace cyclicity restores the trace. Both quantities are real, justifying the real parts.",
+          "definitions": "The list recursion enumerates the words by their disjoint first-letter prefixes, the evaluator preserves the multiplication order, and Mathlib supplies the spectral real power and ordinary matrix trace.",
+          "hypotheses": "All complex square matrix pairs of the same finite size with A positive semidefinite and B Hermitian are included, including singular A and indefinite B.",
+          "reviewer": "site-review-wdxeMXIQue_Kg2YV5rz7zHKb7DTY19-A6ZEiHDDBmfA",
+          "scope": "The scope is the archived Hermitian product comparison at (9,4). The paper originally formulates E with two positive semidefinite factors and gives the Hermitian expansion identity. Lemma 2 relates the comparison on positive exponentials to L; the paper’s dated open remark concerns general L.",
+          "source_statement": "Frozen README reproduces the exact archived problem in the context of Hägele p. 2 (E_{n,m}) and p. 4 equation (4). The archive expands the second factor from PSD to Hermitian and fixes bidegree (9,4)."
+        },
+        "dependencies": "Target imports Mathlib for matrix arithmetic, positive semidefinite and Hermitian predicates, spectral powers, trace and real parts. The separate proposed solution cites RefinedBMV.product_bound94 at the fixed TrureTuring SHA. Admissibility and proof validation remain server and CI obligations.",
+        "domains": "The quantifier d : ℕ and Matrix (Fin d) (Fin d) ℂ model every finite complex square size. PosSemidef and IsHermitian implement the precise archive hypotheses.",
+        "evidence": {
+          "audit_sha256": "7ae3db46ffee945250097db7dd457902f74eb7e24a4b46f35449c33300ea9c50",
+          "owner_pull_request": 1,
+          "proposal_sha256": "da37c70eab9106a2120355791ed84b529ad97d615436d5829509e295d69df6f1"
+        },
+        "nonvacuity": "For any positive size the pair of identity matrices satisfies the assumptions and gives equality. The word collection has choose(13,4) = 715 distinct words.",
+        "preparer": "site-publication-9f82640b656740dd04ecbd6116400c3e75465ad9",
+        "reviewer": "site-review-wdxeMXIQue_Kg2YV5rz7zHKb7DTY19-A6ZEiHDDBmfA",
+        "source_sha256": "156324cd1e39fb49c584dd4fb142c6452c0f831e7051f43aff16a5dd56eecbfc",
+        "target_digest": "522f565563ff31427ad24eaa5bc251a913a8ad5f20a491a59fe11c0cdf9a1140"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "9f82640b656740dd04ecbd6116400c3e75465ad9",
         "sha256": "156324cd1e39fb49c584dd4fb142c6452c0f831e7051f43aff16a5dd56eecbfc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "522f565563ff31427ad24eaa5bc251a913a8ad5f20a491a59fe11c0cdf9a1140"
     }
   }
